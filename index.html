@@ -32,7 +32,7 @@ header.top .in{max-width:1320px;margin:0 auto;padding:12px clamp(16px,4vw,44px);
 @media(max-width:900px){.menu a:not(.wa){display:none}}
 
 .hero{position:relative;max-width:1320px;margin:0 auto;padding:clamp(28px,5vw,56px) clamp(16px,4vw,44px) 0;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:24px;align-items:center;min-height:calc(100vh - 96px)}
-.hero h1{font-weight:850;font-size:clamp(46px,6.6vw,104px);letter-spacing:-.045em;line-height:.92}
+.hero h1{font-weight:850;font-size:clamp(44px,5.4vw,86px);letter-spacing:-.045em;line-height:.92}
 .hero .sub{margin-top:22px;font-size:clamp(16px,1.3vw,19px);color:#3d423e;max-width:470px}
 .hero .ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
 .btn{display:inline-flex;align-items:center;gap:9px;padding:14px 20px;border-radius:12px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid transparent}
@@ -243,7 +243,7 @@ renderer.setPixelRatio(Math.min(devicePixelRatio,1.75));
 const scene=new THREE.Scene();const cam=new THREE.PerspectiveCamera(30,1,.1,100);
 const N=MODELS.length,W=3.2,H=1.8,R=(N*(W+.35))/(Math.PI*2);
 const ring=new THREE.Group();ring.position.set(0,.35,-R);scene.add(ring);
-cam.position.set(0,.9,4.6);cam.lookAt(0,.2,-1.2);
+const CZ=7.4;cam.position.set(0,.9,CZ);cam.lookAt(0,.2,-1.2);
 const loader=new THREE.TextureLoader();
 const vs=`uniform float uR;uniform float uBend;varying vec2 vUv;void main(){vUv=uv;vec3 p=position;float a=p.x/uR;p.x=sin(a)*uR;p.z=(cos(a)-1.)*uR*uBend+ (cos(a)-1.)*uR*(1.-uBend)*0.;gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}`;
 const fs=`uniform sampler2D uTex;uniform float uRefl;uniform float uFocus;varying vec2 vUv;
@@ -265,7 +265,7 @@ MODELS.forEach(([name,img],i)=>{
 });
 // floor line
 const floor=new THREE.Mesh(new THREE.RingGeometry(R-.02,R+.02,180),new THREE.MeshBasicMaterial({color:0x22463A,transparent:true,opacity:.25}));floor.rotation.x=-Math.PI/2;floor.position.set(0,.35-H/2-.02,-R);scene.add(floor);
-function resize(){const w=canvas.clientWidth,h=canvas.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.fov=w<560?40:30;cam.updateProjectionMatrix();}
+function resize(){const w=canvas.clientWidth,h=canvas.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.fov=w<560?50:40;cam.updateProjectionMatrix();}
 addEventListener("resize",resize);resize();
 let rot=0,target=0,drag=false,lx=0,vel=0,idle=0,mx=0,my=0;
 const step=Math.PI*2/N;
