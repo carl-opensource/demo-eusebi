@@ -2,296 +2,525 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<title>Eusebi · Ford nelle Marche (demo)</title>
-<meta name="description" content="Demo di restyling non ufficiale per Eusebi S.p.A., concessionario Ford, realizzata da CarlHost.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="only light">
+<meta name="robots" content="noindex,nofollow">
+<title>Eusebi · Ford a Fano, Pesaro, Ancona e Civitanova (demo)</title>
+<meta name="description" content="Demo di restyling non ufficiale per Eusebi S.p.A., realizzata da CarlHost.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Overpass:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
 <style>
-:root{--chalk:#F1F2EE;--chalk2:#E6E8E2;--petrol:#22463A;--petrol2:#183329;--graphite:#141618;--yellow:#E8C21E;--stone:#7D817A;--line:rgba(20,22,24,.13)}
+:root{--night:#081431;--navy:#0D1F4A;--sign:#1647A8;--ice:#F4F6FA;--mist:#E8ECF4;--amber:#FFB020;--ink:#0A1124;--muted:#5A6580;--line:rgba(10,17,36,.12);--r:20px}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:"Schibsted Grotesk",system-ui,sans-serif;background:var(--chalk);color:var(--graphite);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
-:focus-visible{outline:2px solid var(--petrol);outline-offset:3px;border-radius:4px}
-.serif{font-family:Newsreader,Georgia,serif;font-style:italic;font-weight:400}
-.demo{position:relative;z-index:60;background:var(--graphite);color:#cfd3cc;font-size:12.5px;text-align:center;padding:7px 14px}
-.demo b{color:var(--yellow);font-weight:600}.demo a{color:#fff}
-header.top{position:sticky;top:0;z-index:50;background:rgba(241,242,238,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-header.top .in{max-width:1320px;margin:0 auto;padding:12px clamp(16px,4vw,44px);display:flex;align-items:center;justify-content:space-between;gap:16px}
-.brand{display:flex;flex-direction:column;line-height:1.05;text-decoration:none}
-.brand b{font-weight:850;font-size:21px;letter-spacing:-.03em}
-.brand span{font-size:12px;color:var(--stone)}
-.menu{display:flex;gap:4px;align-items:center}
-.menu a{text-decoration:none;font-size:14.5px;padding:9px 13px;border-radius:10px}
-.menu a:hover{background:var(--chalk2)}
-.menu .tel{font-variant-numeric:tabular-nums;color:var(--stone)}
-.menu .wa{background:var(--petrol);color:#fff;font-weight:600}
-.menu .wa:hover{background:var(--petrol2)}
-@media(max-width:900px){.menu a:not(.wa){display:none}}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:Overpass,system-ui,sans-serif;background:var(--ice);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1240px,100% - 48px);margin-inline:auto}
+.demo{position:relative;z-index:60;background:#050C20;color:#aab4cc;font-size:12.5px;text-align:center;padding:7px 16px}
+.demo a{color:#fff;text-decoration:underline}
+h1,h2,h3{font-weight:800;letter-spacing:-.03em;line-height:1}
+h2{font-size:clamp(34px,4.4vw,60px)}
+.lead{font-size:clamp(17px,1.35vw,19px);color:var(--muted);max-width:58ch}
 
-.hero{position:relative;max-width:1320px;margin:0 auto;padding:clamp(28px,5vw,56px) clamp(16px,4vw,44px) 0;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:24px;align-items:center;min-height:calc(100vh - 96px)}
-.hero h1{font-weight:850;font-size:clamp(44px,5.4vw,86px);letter-spacing:-.045em;line-height:.92}
-.hero .sub{margin-top:22px;font-size:clamp(16px,1.3vw,19px);color:#3d423e;max-width:470px}
-.hero .ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
-.btn{display:inline-flex;align-items:center;gap:9px;padding:14px 20px;border-radius:12px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid transparent}
-.btn.p{background:var(--petrol);color:#fff}.btn.p:hover{background:var(--petrol2)}
-.btn.o{border-color:var(--graphite)}.btn.o:hover{background:var(--graphite);color:#fff}
-.btn svg{width:18px;height:18px}
-.stage{position:relative;height:min(640px,72vh);min-height:420px}
-#gl{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y}
-#gl:active{cursor:grabbing}
-.model{position:absolute;left:0;right:0;bottom:6px;display:flex;align-items:end;justify-content:space-between;gap:12px;pointer-events:none}
-.model .nm{font-weight:850;font-size:clamp(28px,3vw,44px);letter-spacing:-.04em;line-height:1}
-.model .nm small{display:block;font-size:13px;font-weight:500;letter-spacing:0;color:var(--stone);margin-bottom:6px}
-.arrows{display:flex;gap:8px;pointer-events:auto}
-.arrows button{width:48px;height:48px;border-radius:50%;border:1px solid var(--graphite);background:var(--chalk);display:grid;place-items:center}
-.arrows button:hover{background:var(--graphite);color:#fff}
-.arrows svg{width:18px;height:18px}
-@media(max-width:900px){.hero{grid-template-columns:1fr;min-height:0}.stage{height:420px}}
+.nav{position:fixed;left:0;right:0;top:31px;z-index:50;transition:background .35s,top .2s}
+.nav.solid{background:rgba(8,20,49,.84);backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3)}
+.nav-in{height:72px;display:flex;align-items:center;gap:28px;width:min(1320px,100% - 48px);margin-inline:auto;color:#fff}
+.logo{display:flex;align-items:baseline;gap:10px;font-weight:900;font-size:24px;letter-spacing:-.04em}
+.logo small{font-size:12px;font-weight:500;letter-spacing:0;opacity:.7}
+.nav ul{display:flex;gap:4px;list-style:none;margin-left:auto}
+.nav ul a{padding:9px 14px;border-radius:99px;font-size:15px;font-weight:600;opacity:.86;transition:background .2s,opacity .2s}
+.nav ul a:hover{background:rgba(255,255,255,.1);opacity:1}
+.cta{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:12px;background:var(--amber);color:#1b1200;font-weight:800;font-size:15px;transition:transform .25s,background .25s;box-shadow:0 12px 30px -14px rgba(255,176,32,.8)}
+.cta:hover{transform:translateY(-2px);background:#ffc24f}
+.cta svg{width:18px;height:18px}
+.ghost{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:12px;border:1px solid rgba(255,255,255,.3);color:#fff;font-weight:700;font-size:15px;transition:background .25s,border-color .25s}
+.ghost:hover{background:rgba(255,255,255,.1);border-color:#fff}
+.burger{display:none;margin-left:auto;width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.12)}
+.burger span{display:block;width:18px;height:2px;background:#fff;margin:4px auto;border-radius:2px}
 
-/* split-flap board */
-.board{background:var(--graphite);color:#fff;margin-top:clamp(40px,6vw,80px)}
-.board .in{max-width:1320px;margin:0 auto;padding:clamp(56px,7vw,96px) clamp(16px,4vw,44px)}
-.board h2{font-weight:800;font-size:clamp(30px,3.6vw,52px);letter-spacing:-.035em;line-height:1}
-.board h2 .serif{color:var(--yellow)}
-.rows{margin-top:40px;display:grid;gap:14px}
-.brow{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:clamp(14px,3vw,40px);padding:18px 0;border-top:1px solid rgba(255,255,255,.12)}
-.flaps{display:flex;gap:5px}
-.flap{width:clamp(44px,5.2vw,76px);height:clamp(62px,7.2vw,104px);background:#25282b;border-radius:8px;position:relative;display:grid;place-items:center;font-weight:800;font-size:clamp(38px,4.8vw,70px);font-variant-numeric:tabular-nums;overflow:hidden;box-shadow:inset 0 -1px 0 rgba(255,255,255,.05)}
-.flap::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:#0c0d0e}
-.flap.f{animation:flip .09s linear}
-@keyframes flip{0%{transform:scaleY(1)}50%{transform:scaleY(.15)}100%{transform:scaleY(1)}}
-.brow .lbl{font-size:clamp(18px,2vw,28px);font-weight:650;letter-spacing:-.02em}
-.brow .lbl span{display:block;font-size:14px;font-weight:400;color:#a3a8a1;letter-spacing:0;margin-top:2px}
-.brow a{color:var(--yellow);font-size:15px;text-decoration:none;white-space:nowrap}
-.brow a:hover{text-decoration:underline}
-@media(max-width:700px){.brow{grid-template-columns:1fr}.brow a{justify-self:start}}
+.hero{position:relative;height:100vh;min-height:620px;color:#fff;overflow:hidden;background:var(--night)}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(5,11,28,.7),rgba(5,11,28,.2) 45%,rgba(5,11,28,0) 65%),linear-gradient(0deg,rgba(5,11,28,.6),rgba(5,11,28,0) 30%)}
+.hero-in{position:relative;z-index:3;height:100%;width:min(1320px,100% - 48px);margin-inline:auto;display:flex;flex-direction:column;justify-content:center;padding-top:60px}
+.hero h1{font-size:clamp(48px,min(6.6vw,11vh),104px);max-width:11ch;font-weight:850;letter-spacing:-.045em;line-height:.93}
+.hero p.sub{margin-top:22px;font-size:clamp(17px,1.35vw,19.5px);color:rgba(255,255,255,.84);max-width:44ch}
+.hero .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.hud{position:absolute;z-index:4;right:max(24px,calc((100% - 1320px)/2));bottom:40px;width:360px;border-radius:18px;padding:18px 20px;background:rgba(8,18,44,.55);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);border:1px solid rgba(255,255,255,.14);box-shadow:0 30px 60px -30px rgba(0,0,0,.7)}
+.hud .top{display:flex;justify-content:space-between;font-size:12.5px;color:rgba(255,255,255,.66);font-weight:600}
+.hud .top b{color:var(--amber);font-variant-numeric:tabular-nums}
+.hud .yr{display:flex;align-items:baseline;gap:14px;margin-top:8px}
+.hud .yr b{font-size:44px;font-weight:900;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.hud .yr span{font-size:15.5px;font-weight:600;line-height:1.3}
+.hud .bar{height:4px;border-radius:4px;background:rgba(255,255,255,.14);margin-top:14px;overflow:hidden}
+.hud .bar i{display:block;height:100%;width:0;background:var(--amber);border-radius:4px}
+.hud .steps{display:flex;justify-content:space-between;margin-top:8px;font-size:11.5px;color:rgba(255,255,255,.5);font-weight:700;font-variant-numeric:tabular-nums}
+.hud .steps span.on{color:#fff}
 
-.sec{max-width:1320px;margin:0 auto;padding:clamp(72px,9vw,130px) clamp(16px,4vw,44px)}
-.sec h2{font-weight:850;font-size:clamp(36px,5vw,76px);letter-spacing:-.045em;line-height:.95;max-width:880px}
-.lead{margin-top:18px;max-width:600px;font-size:clamp(16px,1.3vw,18.5px);color:#3d423e}
+/* dropdown */
+.dd{position:relative}
+.ddb{width:100%;display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:12px 44px 12px 16px;border-radius:12px;background:#fff;border:1px solid var(--line);text-align:left;position:relative;transition:border-color .2s,box-shadow .2s;color:var(--ink)}
+.ddb:hover{border-color:rgba(10,17,36,.32)}
+.ddb[aria-expanded=true]{border-color:var(--sign);box-shadow:0 0 0 4px rgba(22,71,168,.12)}
+.ddb small{font-size:12px;color:var(--muted);font-weight:600}
+.ddb b{font-size:15.5px;font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.ddb svg{position:absolute;right:16px;top:50%;width:14px;height:14px;margin-top:-7px;transition:transform .3s}
+.ddb[aria-expanded=true] svg{transform:rotate(180deg)}
+.ddl{position:absolute;z-index:40;top:calc(100% + 8px);left:0;right:0;max-height:320px;overflow:auto;list-style:none;background:#fff;color:var(--ink);border-radius:14px;padding:6px;box-shadow:0 24px 60px -20px rgba(0,0,0,.4),0 0 0 1px var(--line);opacity:0;transform:translateY(-6px) scale(.98);transform-origin:top;pointer-events:none;transition:opacity .2s,transform .25s cubic-bezier(.2,.8,.1,1)}
+.dd.open .ddl{opacity:1;transform:none;pointer-events:auto}
+.ddl li{display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:9px;cursor:pointer;font-weight:600;font-size:15px}
+.ddl li:hover,.ddl li.act{background:var(--mist)}
+.ddl li img{width:56px;height:30px;object-fit:contain;flex:none}
+.ddl li em{font-style:normal;font-size:12px;color:var(--muted);margin-left:auto;white-space:nowrap}
+.ddl li svg{flex:none;width:16px;height:16px;opacity:0;margin-left:auto;color:var(--sign)}
+.ddl li em+svg{margin-left:8px}
+.ddl li[aria-selected=true] svg{opacity:1}
 
-/* archive */
-.arch{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(24px,5vw,70px);align-items:end;margin-top:48px}
-.arch figure{position:relative}
-.arch img{width:100%;display:block;border-radius:6px;filter:sepia(.25) contrast(1.02)}
-.arch figcaption{margin-top:12px;font-size:17px;color:#4a4f4a}
-.stack{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.stack img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:6px;filter:grayscale(1)}
-.quote{font-size:clamp(24px,2.4vw,34px);line-height:1.2;margin:0 0 22px}
-.arch .note{font-size:15px;color:#4a4f4a;margin-top:14px}
-@media(max-width:900px){.arch{grid-template-columns:1fr}}
+.sec{padding:120px 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:32px;margin-bottom:44px;flex-wrap:wrap}
+.head .lead{margin-top:16px}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .9s cubic-bezier(.2,.7,.1,1)}
+.rv.in{opacity:1;transform:none}
+
+/* marchi */
+.brands{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.brand{background:#fff;border-radius:16px;aspect-ratio:1.45;display:grid;place-items:center;padding:14px;box-shadow:0 1px 0 var(--line);transition:transform .3s,box-shadow .3s}
+.brand:hover{transform:translateY(-3px);box-shadow:0 1px 0 var(--line),0 20px 40px -26px rgba(10,17,36,.4)}
+.brand img{max-height:78%;object-fit:contain}
+
+/* gamma ford */
+.gam{margin-top:56px;background:linear-gradient(180deg,#fff,#F1F4FA);border-radius:28px;padding:36px;box-shadow:0 1px 0 var(--line);display:grid;grid-template-columns:330px 1fr;gap:36px;align-items:center;overflow:hidden;position:relative}
+.gam .side h3{font-size:34px}
+.gam .side p{color:var(--muted);margin:10px 0 20px;font-size:15.5px}
+.gam .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.gam .chips button{padding:8px 13px;border-radius:99px;font-size:14px;font-weight:700;border:1px solid var(--line);background:#fff;transition:background .2s,color .2s,border-color .2s}
+.gam .chips button[aria-pressed=true]{background:var(--sign);border-color:var(--sign);color:#fff}
+.gview{position:relative;height:380px;display:grid;place-items:center}
+.gview .nm{position:absolute;inset:auto 0 50% 0;transform:translateY(50%);text-align:center;font-size:clamp(70px,10vw,150px);font-weight:900;letter-spacing:-.06em;color:rgba(22,71,168,.08);white-space:nowrap;pointer-events:none}
+.gview img{position:relative;width:min(560px,92%);transition:opacity .45s,transform .7s cubic-bezier(.2,.7,.1,1);filter:drop-shadow(0 24px 24px rgba(10,17,36,.18))}
+.gview img.out{opacity:0;transform:translateX(-30px)}
+.gview img.pre{opacity:0;transform:translateX(30px)}
+.gview .tag{position:absolute;left:0;bottom:0;display:flex;gap:10px;align-items:center;font-size:14px;font-weight:700}
+.gview .tag i{font-style:normal;padding:5px 10px;border-radius:99px;background:var(--mist);font-size:12.5px}
 
 /* sedi */
-.sedi{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:48px;border-top:2px solid var(--graphite)}
-.sede{padding:24px 20px 26px 0;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
-.sede:last-child{border-right:0}
-.sede h3{font-weight:850;font-size:28px;letter-spacing:-.035em;line-height:1}
-.sede .addr{font-size:14.5px;color:#4a4f4a}
-.sede ul{list-style:none;display:flex;flex-direction:column;gap:4px;font-size:14px;margin:6px 0 10px}
-.sede li::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--petrol);margin-right:9px;vertical-align:1px}
-.sede .t{margin-top:auto;font-weight:650;font-variant-numeric:tabular-nums;text-decoration:none}
-.sede .t:hover{color:var(--petrol)}
-.sede .tag{align-self:flex-start;font-size:12px;background:var(--yellow);padding:3px 9px;border-radius:6px;font-weight:600}
-@media(max-width:1000px){.sedi{grid-template-columns:1fr 1fr}.sede{padding-left:0;border-right:0;border-bottom:1px solid var(--line)}}
-@media(max-width:560px){.sedi{grid-template-columns:1fr}}
+.sedi{background:var(--night);color:#fff}
+.sedi .lead{color:rgba(255,255,255,.7)}
+.sgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.sede{border-radius:var(--r);overflow:hidden;background:#0F2150;border:1px solid rgba(255,255,255,.08);display:flex;flex-direction:column;transition:transform .35s,border-color .35s}
+.sede:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.22)}
+.sede .im{aspect-ratio:1/1;overflow:hidden;position:relative}
+.sede .im img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.1,1)}
+.sede:hover .im img{transform:scale(1.04)}
+.st{position:absolute;top:12px;left:12px;display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;padding:6px 11px;border-radius:99px;background:rgba(5,11,28,.6);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.st i{width:8px;height:8px;border-radius:50%;background:#ff6a5a}
+.st.on i{background:#39d98a;box-shadow:0 0 0 4px rgba(57,217,138,.22)}
+.sede .bd{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.sede h3{font-size:24px}
+.sede p{font-size:14.5px;color:rgba(255,255,255,.68)}
+.sede ul{list-style:none;display:flex;flex-wrap:wrap;gap:5px;margin-top:4px}
+.sede li{font-size:12.5px;font-weight:600;padding:5px 9px;border-radius:99px;background:rgba(255,255,255,.08)}
+.sede .ln{display:flex;gap:8px;margin-top:auto;padding-top:12px}
+.sede .ln a{flex:1;text-align:center;font-size:14px;font-weight:700;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.2);transition:background .2s,color .2s}
+.sede .ln a:hover{background:#fff;color:var(--ink)}
+.hours{margin-top:24px;font-size:14px;color:rgba(255,255,255,.6)}
 
-/* services */
-.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:48px}
-.s{background:#fff;border-radius:16px;padding:24px;border:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
-.s.img{padding:0;overflow:hidden;grid-row:span 2;background:var(--petrol);color:#fff;border:0}
-.s.img img{width:100%;height:58%;object-fit:cover;display:block}
-.s.img div{padding:22px 24px}
-.s h3{font-weight:750;font-size:21px;letter-spacing:-.02em;line-height:1.15}
-.s p{font-size:15px;color:#4a4f4a}.s.img p{color:#c8d6cf}
-@media(max-width:900px){.svc{grid-template-columns:1fr}.s.img{grid-row:auto}}
+/* storia */
+.tl{display:grid;grid-template-columns:1fr 1.1fr;gap:48px;align-items:start}
+.tl .ph{border-radius:24px;overflow:hidden;position:sticky;top:120px}
+.tl .ph img{width:100%;aspect-ratio:4/3;object-fit:cover;filter:saturate(.9)}
+.tl .ph figcaption{padding:12px 4px;font-size:13.5px;color:var(--muted)}
+.steps{list-style:none;position:relative}
+.steps:before{content:"";position:absolute;left:39px;top:10px;bottom:10px;width:2px;background:repeating-linear-gradient(var(--sign) 0 12px,transparent 12px 22px)}
+.steps li{display:grid;grid-template-columns:80px 1fr;gap:22px;padding:18px 0;position:relative}
+.steps b{display:grid;place-items:center;height:36px;border-radius:8px;background:var(--sign);color:#fff;font-weight:900;font-size:16px;position:relative;z-index:1;box-shadow:0 0 0 6px var(--ice)}
+.steps h3{font-size:21px;letter-spacing:-.02em}
+.steps p{color:var(--muted);font-size:15.5px;margin-top:4px}
 
-/* whatsapp */
-.wa-sec{background:var(--petrol);color:#fff}
-.wa-sec .sec{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,90px);align-items:center}
-.wa-sec .lead{color:#c8d6cf}
-.picker{background:var(--petrol2);border-radius:20px;padding:clamp(20px,3vw,30px)}
-.picker .lbl{font-size:13px;color:#a8c0b5;margin-bottom:8px}
-.opts{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
-.opts button{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:9px 13px;font-size:14.5px}
-.opts button.on{background:var(--yellow);color:var(--graphite);border-color:var(--yellow);font-weight:600}
-.msg{background:#DCF8C6;color:#111b21;border-radius:14px 14px 4px 14px;padding:14px 16px;font-size:15px;line-height:1.45;margin-bottom:18px}
-.wa-sec .btn.p{background:var(--yellow);color:var(--graphite)}.wa-sec .btn.p:hover{background:#f3d34a}
-@media(max-width:900px){.wa-sec .sec{grid-template-columns:1fr}}
-footer{background:var(--graphite);color:#a3a8a1;font-size:13.5px}
-footer .in{max-width:1320px;margin:0 auto;padding:44px clamp(16px,4vw,44px);display:flex;flex-wrap:wrap;gap:28px;justify-content:space-between}
-footer b{color:#fff;font-weight:600}
-.rv{opacity:0;transform:translateY(22px);transition:opacity .9s,transform 1s cubic-bezier(.16,1,.3,1)}.rv.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+/* servizi */
+.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.sv{border-radius:var(--r);padding:26px;background:#fff;box-shadow:0 1px 0 var(--line);display:flex;flex-direction:column;gap:10px;min-height:210px}
+.sv h3{font-size:22px;letter-spacing:-.02em}
+.sv p{font-size:15px;color:var(--muted)}
+.sv small{margin-top:auto;font-size:13px;font-weight:700;color:var(--sign)}
+.sv.big{grid-row:span 2;padding:0;overflow:hidden;position:relative;color:#fff;min-height:440px}
+.sv.big img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sv.big:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(5,11,28,.92) 25%,rgba(5,11,28,0) 70%)}
+.sv.big div{position:relative;z-index:1;margin-top:auto;padding:26px;display:flex;flex-direction:column;gap:8px}
+.sv.big p{color:rgba(255,255,255,.8)}
+
+/* composer */
+.comp{background:linear-gradient(160deg,var(--navy),var(--night));color:#fff;position:relative;overflow:hidden}
+.cgrid{display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:start}
+.comp .lead{color:rgba(255,255,255,.72)}
+.form{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:14px}
+.g3{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.g3 .dd:first-child{grid-column:span 2}
+.phone{background:#0a1430;border-radius:18px;padding:18px;border:1px solid rgba(255,255,255,.08)}
+.phone .top{display:flex;align-items:center;gap:10px;font-size:13.5px;color:rgba(255,255,255,.7);margin-bottom:14px}
+.phone .top i{width:30px;height:30px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;font-style:normal;font-weight:900;font-size:12px}
+.bubble{background:#005c4b;color:#e9fdf6;padding:12px 14px;border-radius:14px 14px 4px 14px;font-size:15px;line-height:1.45;margin-left:auto;max-width:88%}
+.route{font-size:13.5px;color:rgba(255,255,255,.66)}
+.route b{color:#fff}
+.form .cta{justify-content:center}
+
+footer{background:#050C20;color:#97a3bd;padding:56px 0 40px;font-size:14px}
+.fg{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:32px}
+footer b{color:#fff;display:block;margin-bottom:8px}
+
+@media (max-width:1080px){
+ .brands{grid-template-columns:repeat(3,1fr)}
+ .gam{grid-template-columns:1fr}
+ .sgrid{grid-template-columns:repeat(2,1fr)}
+ .tl{grid-template-columns:1fr}.tl .ph{position:static}
+ .svc{grid-template-columns:1fr 1fr}.sv.big{grid-column:span 2;grid-row:auto;min-height:340px}
+}
+@media (max-width:820px){
+ .nav ul,.nav .cta{display:none}.burger{display:block}
+ .nav-in{height:64px;width:calc(100% - 32px)}
+ .nav.open ul{display:flex;position:absolute;top:64px;left:12px;right:12px;flex-direction:column;background:rgba(8,20,49,.97);border-radius:18px;padding:10px}
+ .wrap{width:calc(100% - 32px)}
+ .hero{height:auto;min-height:100svh}
+ .hero-in{width:calc(100% - 32px);justify-content:flex-start;padding:120px 0 250px;height:auto}
+ .hero h1{font-size:46px}
+ .hero:after{background:linear-gradient(180deg,rgba(5,11,28,.7),rgba(5,11,28,.1) 50%,rgba(5,11,28,.55))}
+ .hud{left:16px;right:16px;width:auto;bottom:20px}
+ .sec{padding:80px 0}
+ .brands{grid-template-columns:repeat(2,1fr)}
+ .gam{padding:22px}
+ .gview{height:240px}
+ .sgrid{grid-template-columns:1fr}
+ .svc{grid-template-columns:1fr}.sv.big{grid-column:auto}
+ .cgrid{grid-template-columns:1fr;gap:28px}
+ .g3{grid-template-columns:1fr}.g3 .dd:first-child{grid-column:auto}
+ .fg{grid-template-columns:1fr}
+ .steps li{grid-template-columns:64px 1fr;gap:16px}.steps:before{left:31px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-<div class="demo"><b>Demo di restyling</b> non ufficiale per Eusebi S.p.A., realizzata da <a href="https://carlhost.com" target="_blank" rel="noopener">CarlHost</a>. Dati, foto e testi dal sito attuale.</div>
-<header class="top"><div class="in">
-  <a class="brand" href="#top"><b>Eusebi</b><span>Concessionario ufficiale Ford</span></a>
-  <nav class="menu" aria-label="Principale">
-    <a href="#disponibili">Disponibili</a><a href="#sedi">Sedi</a><a href="#servizi">Assistenza</a><a href="#archivio">La nostra storia</a>
-    <a class="tel" href="tel:+390721807336">0721 807336</a><a class="wa" href="#whatsapp">WhatsApp</a>
-  </nav>
-</div></header>
+<div class="demo">Demo di restyling non ufficiale per Eusebi S.p.A., realizzata da <a href="https://carlhost.com" target="_blank" rel="noopener">CarlHost</a>. Storia, sedi, orari e marchi dal sito attuale.</div>
+
+<header class="nav" id="nav">
+ <div class="nav-in">
+  <a class="logo" href="#top">Eusebi<small>Esperti in mobilità</small></a>
+  <ul id="menu">
+   <li><a href="#marchi">Marchi</a></li>
+   <li><a href="#sedi">Sedi</a></li>
+   <li><a href="#storia">Storia</a></li>
+   <li><a href="#servizi">Servizi</a></li>
+  </ul>
+  <a class="cta" href="#scrivi"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z"/></svg>Scrivici</a>
+  <button class="burger" id="burger" aria-label="Apri il menu" aria-expanded="false"><span></span><span></span></button>
+ </div>
+</header>
 
 <main id="top">
-<section class="hero">
+<section class="hero" id="hero">
+ <canvas id="gl" aria-hidden="true"></canvas>
+ <div class="hero-in">
+  <h1>Dal 1958, sulla stessa strada.</h1>
+  <p class="sub">Eusebi è concessionaria Ford dal 1978 e oggi porta anche Ford Pro, Dongfeng, Voyah, Mhero e Aixam a Fano, Pesaro, Ancona e Civitanova Marche.</p>
+  <div class="acts">
+   <a class="cta" href="#marchi">Scopri la gamma</a>
+   <a class="ghost" href="#sedi">Le quattro sedi</a>
+  </div>
+ </div>
+ <div class="hud" aria-live="polite">
+  <div class="top"><span id="hLab">Prossima tappa</span><b id="hDist">300 m</b></div>
+  <div class="yr"><b id="hYr">1958</b><span id="hTx">Nasce Eusebi, impresa di famiglia</span></div>
+  <div class="bar"><i id="hBar"></i></div>
+  <div class="steps" id="hSteps"></div>
+ </div>
+</section>
+
+<section class="sec" id="marchi">
+ <div class="wrap">
+  <div class="head"><div><h2 class="rv">Sei marchi, una sola concessionaria.</h2><p class="lead rv">Auto, veicoli commerciali, elettriche e minicar: tutto in vendita e in assistenza nelle sedi Eusebi.</p></div></div>
+  <div class="brands rv">
+   <div class="brand"><img src="img/l_ford.webp" alt="Ford"></div>
+   <div class="brand"><img src="img/l_fordpro.webp" alt="Ford Pro"></div>
+   <div class="brand"><img src="img/l_dongfeng.webp" alt="Dongfeng"></div>
+   <div class="brand"><img src="img/l_voyah.webp" alt="Voyah"></div>
+   <div class="brand"><img src="img/l_mhero.webp" alt="Mhero"></div>
+   <div class="brand"><img src="img/l_aixam.webp" alt="Aixam"></div>
+  </div>
+  <div class="gam rv">
+   <div class="side">
+    <h3>La gamma Ford</h3>
+    <p>Scegli un modello: lo vedi qui e lo chiedi alla sede più comoda, già scritto su WhatsApp.</p>
+    <div class="dd" id="ddMod" data-label="Modello"></div>
+    <div class="chips" id="gchips"></div>
+    <div style="display:flex;gap:10px;margin-top:22px;flex-wrap:wrap"><a class="cta" id="gwa" href="#" target="_blank" rel="noopener">Chiedi un preventivo</a></div>
+   </div>
+   <div class="gview"><div class="nm" id="gnm">Puma</div><img id="gimg" src="img/i06.webp" alt="Ford Puma"><div class="tag"><span id="gname">Ford Puma</span><i id="gcat">SUV compatto</i></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec sedi" id="sedi">
+ <div class="wrap">
+  <div class="head"><div><h2 class="rv">Quattro sedi, dalla Romagna al Maceratese.</h2><p class="lead rv">Lo stato di apertura si aggiorna in tempo reale sugli orari di ogni sede.</p></div></div>
+  <div class="sgrid" id="sgrid"></div>
+  <p class="hours">Orari di tutte le sedi: dal lunedì al venerdì 9:00–12:30 e 15:00–19:30, sabato 9:00–12:30, domenica chiuso.</p>
+ </div>
+</section>
+
+<section class="sec" id="storia">
+ <div class="wrap tl">
+  <figure class="ph rv"><img src="img/i01.webp" alt="La concessionaria Ford Eusebi negli anni Ottanta" loading="lazy"><figcaption>Dall'archivio Eusebi: la concessionaria Ford con le auto esposte sul piazzale.</figcaption></figure>
   <div>
-    <h1 class="rv">La tua Ford, da Pesaro a Civitanova.</h1>
-    <p class="sub rv">Eusebi è concessionario ufficiale Ford a Fano, Pesaro, Ancona e Civitanova Marche: auto e veicoli commerciali nuovi, Ford Approved, usato, officina e carrozzeria.</p>
-    <div class="ctas rv">
-      <a class="btn p" href="#whatsapp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>Scrivici su WhatsApp</a>
-      <a class="btn o" href="#disponibili">Auto disponibili</a>
-    </div>
+   <h2 class="rv">Una strada lunga 68 anni.</h2>
+   <ol class="steps" id="steps" style="margin-top:28px"></ol>
   </div>
-  <div class="stage rv" aria-label="Gamma Ford, trascina per girare">
-    <canvas id="gl"></canvas>
-    <div class="model"><div class="nm" id="nm"><small>Gamma Ford</small><span>Puma</span></div>
-      <div class="arrows"><button id="prev" aria-label="Modello precedente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></button><button id="next" aria-label="Modello successivo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg></button></div>
-    </div>
-  </div>
-</section>
-
-<section class="board" id="disponibili">
-  <div class="in">
-    <h2>Disponibili oggi, <span class="serif">nelle quattro sedi.</span></h2>
-    <div class="rows">
-      <div class="brow"><div class="flaps" data-n="56"></div><div class="lbl">Ford nuove in pronta consegna<span>Puma, Kuga, Explorer, Capri e il resto della gamma</span></div><a href="#whatsapp">Chiedi un preventivo</a></div>
-      <div class="brow"><div class="flaps" data-n="41"></div><div class="lbl">Ford Approved<span>usato certificato dal programma Ford</span></div><a href="#whatsapp">Vedi le Approved</a></div>
-      <div class="brow"><div class="flaps" data-n="110"></div><div class="lbl">Auto usate<span>tutte le marche, con valutazione del tuo usato</span></div><a href="#whatsapp">Valuta la tua auto</a></div>
-    </div>
-  </div>
-</section>
-
-<section class="sec" id="sedi">
-  <h2 class="rv">Quattro sedi, una sola squadra.</h2>
-  <p class="lead rv">Ogni sede ha la sua specialità. Ad Ancona trovi anche il Transit Centre per chi lavora con i veicoli commerciali.</p>
-  <div class="sedi rv">
-    <article class="sede"><h3>Fano</h3><p class="addr">Viale Mattei 9</p><ul><li>Ford Store</li><li>Veicoli commerciali</li><li>Veicoli elettrici</li><li>Centro usato</li><li>Ricambi e accessori</li></ul><a class="t" href="tel:+390721807336">0721 807336</a></article>
-    <article class="sede"><h3>Ancona</h3><span class="tag">Transit Centre</span><p class="addr">Viale I Maggio 64</p><ul><li>Vendita autoveicoli</li><li>Veicoli commerciali ed elettrici</li><li>Centro usato</li><li>Assistenza e Transit Centre Service</li></ul><a class="t" href="tel:+39071781296">071 781296</a></article>
-    <article class="sede"><h3>Pesaro</h3><p class="addr">Strada Montefeltro 77/5</p><ul><li>Assistenza autoveicoli</li><li>Assistenza veicoli commerciali</li><li>Assistenza veicoli elettrici</li></ul><a class="t" href="tel:+390721201780">0721 201780</a></article>
-    <article class="sede"><h3>Civitanova Marche</h3><p class="addr">Via Sidney Sonnino 49</p><ul><li>Ford Store</li><li>Veicoli commerciali ed elettrici</li><li>Centro usato</li><li>Ricambi e accessori</li></ul><a class="t" href="tel:+390733791197">0733 791197</a></article>
-  </div>
+ </div>
 </section>
 
 <section class="sec" id="servizi" style="padding-top:0">
-  <h2 class="rv">Dopo la consegna, non sparisci dai nostri radar.</h2>
+ <div class="wrap">
+  <div class="head"><div><h2 class="rv">Tutto quello che viene dopo.</h2><p class="lead rv">Officine, revisioni, ricambi e mobilità per privati e aziende.</p></div></div>
   <div class="svc">
-    <article class="s img rv"><img src="img/i25.jpg" alt="Ford Mustang Mach-E su strada" loading="lazy"><div><h3>Officine e carrozzerie</h3><p>Tagliando prenotabile online, pacchetti di manutenzione, Ford Protect e promozioni pneumatici. Con Ford Mobile Service il tecnico può venire da te.</p></div></article>
-    <article class="s rv"><h3>Ford Pro per le aziende</h3><p>Veicoli commerciali anche 100% elettrici, Ford Pro Service e software per le flotte.</p></article>
-    <article class="s rv"><h3>Noleggio e leasing</h3><p>Noleggio Ford con promozioni dedicate a privati e aziende.</p></article>
-    <article class="s rv"><h3>Consegna a domicilio</h3><p>La tua nuova Ford arriva dove sei tu.</p></article>
-    <article class="s rv"><h3>Ricarica a casa</h3><p>Soluzioni di ricarica domestica per la gamma elettrica.</p></article>
+   <article class="sv big rv"><img src="img/ancona.webp" alt="La sede Eusebi di Ancona vista dall'alto" loading="lazy"><div><h3>Transit Centre, Ancona</h3><p>Uno dei primi Transit Centre d'Italia: vendita, officina e Ford Pro Service per chi lavora con i veicoli commerciali.</p></div></article>
+   <article class="sv rv"><h3>Officine e assistenza</h3><p>Auto, veicoli commerciali e minicar, in tutte e quattro le sedi.</p><small>Fano, Pesaro, Ancona, Civitanova</small></article>
+   <article class="sv rv"><h3>Centro revisioni</h3><p>Revisione senza spostare l'auto in un'altra officina.</p><small>Fano e Ancona</small></article>
+   <article class="sv rv"><h3>Hub Partplus</h3><p>Dal 2023 il centro logistico per i ricambi: pezzi disponibili più in fretta.</p><small>Ricambi e accessori</small></article>
+   <article class="sv rv"><h3>Camper, vendita e noleggio</h3><p>Per le vacanze o per comprarne uno, con assistenza dedicata.</p><small>Pesaro e Civitanova</small></article>
   </div>
+ </div>
 </section>
 
-<section class="sec" id="archivio" style="padding-top:0">
-  <h2 class="rv">Una concessionaria con un archivio.</h2>
-  <div class="arch">
-    <figure class="rv"><img src="img/i01.jpg" alt="Foto d'archivio della concessionaria Ford Eusebi" loading="lazy"><figcaption class="serif">Dall'archivio Eusebi: la concessionaria Ford con le auto esposte sul piazzale.</figcaption></figure>
-    <div class="rv">
-      <p class="quote serif">Esplorazione continua: le storie che raccontiamo sul nostro sito, come quella di Aloha Wanderwell, la prima esploratrice a girare il mondo in auto.</p>
-      <div class="stack"><img src="img/i02.jpg" alt="Aloha Wanderwell accanto alla sua auto" loading="lazy"><img src="img/i03.jpg" alt="Aloha Wanderwell davanti alle piramidi" loading="lazy"></div>
-      <p class="note">Nel nuovo sito l'archivio diventa una pagina da sfogliare, insieme alla rubrica.</p>
-    </div>
+<section class="sec comp" id="scrivi">
+ <div class="wrap cgrid">
+  <div><h2 class="rv">Scrivici, ti risponde Eusebi.</h2><p class="lead rv" style="margin-top:16px">Scegli cosa ti serve, il marchio e la sede. Il messaggio è già pronto per il WhatsApp Business di Eusebi.</p></div>
+  <div class="form rv">
+   <div class="g3">
+    <div class="dd" id="ddMot" data-label="Mi serve"></div>
+    <div class="dd" id="ddBr" data-label="Marchio"></div>
+    <div class="dd" id="ddSe" data-label="Sede"></div>
+   </div>
+   <div class="phone"><div class="top"><i>E</i><span>Eusebi S.p.A.</span></div><div class="bubble" id="bubble"></div></div>
+   <p class="route" id="route"></p>
+   <a class="cta" id="send" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z"/></svg>Apri WhatsApp</a>
   </div>
-</section>
-
-<section class="wa-sec" id="whatsapp">
-  <div class="sec">
-    <div><h2>Scrivici, ti risponde Eusebi.</h2><p class="lead">Scegli cosa ti serve e la sede: il messaggio è già pronto per il nostro WhatsApp Business. Per la vendita puoi anche chiamare lo 0721 807336.</p></div>
-    <div class="picker">
-      <div class="lbl">Ti serve</div>
-      <div class="opts" id="oWhat"><button class="on">un preventivo</button><button>un test drive</button><button>il tagliando</button><button>la valutazione del mio usato</button></div>
-      <div class="lbl">Sede</div>
-      <div class="opts" id="oWhere"><button class="on">Fano</button><button>Ancona</button><button>Pesaro</button><button>Civitanova Marche</button></div>
-      <div class="msg" id="msg"></div>
-      <a class="btn p" id="go" href="#" target="_blank" rel="noopener">Apri WhatsApp</a>
-    </div>
-  </div>
+ </div>
 </section>
 </main>
-<footer><div class="in"><div><b>Eusebi S.p.A.</b><br>Viale Mattei 9, 61032 Fano (PU)<br>info@eusebispa.it</div><div><b>Questa è una demo</b><br>Restyling dimostrativo non ufficiale, realizzato da CarlHost. Non indicizzato.</div></div></footer>
+
+<footer>
+ <div class="wrap fg">
+  <div><b>Eusebi S.p.A.</b>Viale E. Mattei 9, 61032 Fano (PU)<br>info@eusebispa.it<br>P.IVA 02151110414</div>
+  <div><b>Lavora con noi</b>Invia il curriculum a risorseumane@eusebispa.it.</div>
+  <div><b>Questa è una demo</b>Restyling dimostrativo non ufficiale realizzato da CarlHost. Marchi e immagini appartengono ai rispettivi titolari. Pagina non indicizzata.</div>
+ </div>
+</footer>
 
 <script>
-const MODELS=[["Puma","i06.png"],["Kuga","i07.png"],["Puma Gen-E","i08.png"],["Explorer","i09.png"],["Capri","i10.png"],["Mustang Mach-E","i11.png"],["Focus","i12.png"],["Tourneo Connect","i14.png"],["Mustang","i15.png"],["Bronco","i16.png"]];
-/* flaps */
-document.querySelectorAll(".flaps").forEach(f=>{const n=f.dataset.n.padStart(3,"0");f.innerHTML=[...n].map(()=>'<div class="flap">0</div>').join("");f._t=n;});
-const fio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;fio.unobserve(e.target);const cells=[...e.target.children],t=e.target._t;
- cells.forEach((c,i)=>{let k=0;const goal=+t[i],steps=10+i*6+goal;const tick=()=>{c.textContent=k%10;c.classList.remove("f");void c.offsetWidth;c.classList.add("f");if(k<steps){k++;setTimeout(tick,55);}else c.textContent=goal;};
-  if(matchMedia("(prefers-reduced-motion: reduce)").matches)c.textContent=goal;else tick();});}),{threshold:.4});
-document.querySelectorAll(".flaps").forEach(f=>fio.observe(f));
-/* reveals */
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}}),{threshold:.15});
-document.querySelectorAll(".rv").forEach(el=>io.observe(el));
-/* whatsapp */
-let what="un preventivo",where="Fano";
-function upd(){const t=`Salve, vorrei ${what} presso la sede Eusebi di ${where}.`;document.getElementById("msg").textContent=t;document.getElementById("go").href="https://wa.me/393388220813?text="+encodeURIComponent(t);}
-[["oWhat",v=>what=v],["oWhere",v=>where=v]].forEach(([id,set])=>document.getElementById(id).addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;b.parentNode.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));set(b.textContent);upd();}));upd();
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const STEPS=[[1958,"Nasce Eusebi","Una piccola impresa di famiglia, con le persone al centro della mobilità."],[1978,"Concessionaria Ufficiale Ford","La prima grande svolta: inizia il rapporto con Ford."],[2003,"Apre la sede di Ancona","Un passo strategico per servire tutta la provincia."],[2022,"Transit Centre e Aixam","Uno dei primi Transit Centre d'Italia e le minicar Aixam."],[2023,"Nasce l'Hub Partplus","Logistica e distribuzione dei ricambi, più rapide."],[2025,"Arriva Dongfeng","Una nuova generazione di veicoli, anche elettrici."],[2026,"Apre Civitanova Marche","La quarta sede, sulla costa maceratese."]];
+const SEDI=[
+ {n:"Fano",p:"PU",a:"Viale E. Mattei 9",t:"0721 807336",img:"fano",s:["Vendita auto e commerciali","Centro usato","Officina","Centro revisioni","Ricambi"]},
+ {n:"Pesaro",p:"PU",a:"Strada del Montefeltro 77/5",t:"0721 201780",img:"pesaro",s:["Vendita auto e commerciali","Centro usato","Officina","Camper"]},
+ {n:"Ancona",p:"AN",a:"Viale I Maggio 64",t:"071 781296",img:"ancona",s:["Transit Centre","Vendita","Officina","Centro revisioni"]},
+ {n:"Civitanova Marche",p:"MC",a:"Via G. Sidney Sonnino 49",t:"0733 791197",img:"civi",s:["Vendita auto e commerciali","Centro usato","Officina","Camper"]}
+];
+const MOD=[["Puma","i06","SUV compatto"],["Puma Gen-E","i08","100% elettrica"],["Kuga","i07","SUV ibrido"],["Explorer","i09","100% elettrica"],["Capri","i10","100% elettrica"],["Mustang Mach-E","i11","100% elettrica"],["Focus","i12","Compatta"],["Mustang","i15","Sportiva"],["Bronco","i16","Fuoristrada"],["Tourneo Connect","i14","Multispazio"]];
+const chk='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>',chev='<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 4l4 4 4-4"/></svg>';
+function DD(el,opts,val,onch,sub,img){const id=el.id+"L";
+ el.innerHTML=`<button type="button" class="ddb" aria-haspopup="listbox" aria-expanded="false" aria-controls="${id}"><small>${el.dataset.label}</small><b></b>${chev}</button><ul class="ddl" role="listbox" id="${id}">${opts.map((o,i)=>`<li role="option" aria-selected="false">${img&&img[i]?`<img src="img/${img[i]}.webp" alt="" loading="lazy">`:""}<span>${o}</span>${sub&&sub[i]?`<em>${sub[i]}</em>`:""}${chk}</li>`).join("")}</ul>`;
+ const b=el.querySelector(".ddb"),li=[...el.querySelectorAll("li")];let cur=Math.max(0,opts.indexOf(val)),act=cur;
+ const set=(i,f)=>{cur=i;li.forEach((x,k)=>x.setAttribute("aria-selected",k===i));b.querySelector("b").textContent=opts[i];if(f)onch(opts[i],i)};
+ const hi=i=>{act=(i+li.length)%li.length;li.forEach((x,k)=>x.classList.toggle("act",k===act));li[act].scrollIntoView({block:"nearest"})};
+ const open=o=>{$$(".dd.open").forEach(d=>{if(d!==el){d.classList.remove("open");d.querySelector(".ddb").setAttribute("aria-expanded","false")}});el.classList.toggle("open",o);b.setAttribute("aria-expanded",o);if(o)hi(cur)};
+ b.onclick=()=>open(!el.classList.contains("open"));
+ b.onkeydown=e=>{const o=el.classList.contains("open");if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();if(!o)open(true);else hi(act+(e.key==="ArrowDown"?1:-1))}else if((e.key==="Enter"||e.key===" ")&&o){e.preventDefault();set(act,true);open(false)}else if(e.key==="Escape")open(false)};
+ li.forEach((x,k)=>{x.onclick=()=>{set(k,true);open(false);b.focus()};x.onmousemove=()=>hi(k)});set(cur,false);
+ return{set:v=>{const i=opts.indexOf(v);if(i>=0)set(i,false)}};}
+document.addEventListener("click",e=>{if(!e.target.closest(".dd"))$$(".dd.open").forEach(d=>{d.classList.remove("open");d.querySelector(".ddb").setAttribute("aria-expanded","false")})});
+
+const nav=$("#nav"),db=$(".demo");
+function onS(){const y=scrollY;nav.style.top=Math.max(0,db.offsetHeight-y)+"px";nav.classList.toggle("solid",y>40)}
+addEventListener("scroll",onS,{passive:true});onS();
+$("#burger").onclick=()=>{const o=nav.classList.toggle("open");$("#burger").setAttribute("aria-expanded",o)};
+$$("#menu a").forEach(a=>a.onclick=()=>nav.classList.remove("open"));
+
+/* hud steps */
+$("#hSteps").innerHTML=STEPS.map(s=>`<span>${String(s[0]).slice(2)}</span>`).join("");
+window.__hud=(i,d,f)=>{const s=STEPS[i];$("#hYr").textContent=s[0];$("#hTx").textContent=s[1];$("#hDist").textContent=d<25?"ora":Math.round(d/10)*10+" m";$("#hBar").style.width=(f*100).toFixed(1)+"%";$$("#hSteps span").forEach((x,k)=>x.classList.toggle("on",k===i))};
+
+/* gamma */
+const gimg=$("#gimg");let gi=0;
+function showG(i){gi=i;const m=MOD[i];$("#gnm").textContent=m[0];$("#gname").textContent="Ford "+m[0];$("#gcat").textContent=m[2];
+ gimg.classList.add("out");setTimeout(()=>{gimg.src=`img/${m[1]}.webp`;gimg.alt="Ford "+m[0];gimg.classList.remove("out");gimg.classList.add("pre");requestAnimationFrame(()=>requestAnimationFrame(()=>gimg.classList.remove("pre")))},230);
+ $("#gwa").href=`https://wa.me/393388220813?text=${encodeURIComponent(`Buongiorno, vorrei un preventivo per una Ford ${m[0]}. Quali versioni avete disponibili?`)}`;
+ $$("#gchips button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.i===i));modDD.set(m[0])}
+const modDD=DD($("#ddMod"),MOD.map(m=>m[0]),"Puma",(v,i)=>showG(i),MOD.map(m=>m[2]),MOD.map(m=>m[1]));
+$("#gchips").innerHTML=MOD.slice(0,6).map((m,i)=>`<button data-i="${i}" aria-pressed="${i===0}">${m[0]}</button>`).join("");
+$("#gchips").onclick=e=>{const b=e.target.closest("button");if(b)showG(+b.dataset.i)};showG(0);
+
+/* sedi with live status */
+function status(){const d=new Date(new Date().toLocaleString("en-US",{timeZone:"Europe/Rome"})),g=d.getDay(),m=d.getHours()*60+d.getMinutes();
+ const open=g>=1&&g<=5?((m>=540&&m<750)||(m>=900&&m<1170)):g===6?(m>=540&&m<750):false;
+ if(open){const c=m<750?"12:30":"19:30";return[true,"Aperto ora, chiude alle "+c]}
+ let nx;if(g>=1&&g<=5&&m<540)nx="alle 9:00";else if(g>=1&&g<=5&&m<900)nx="alle 15:00";else if(g===6&&m<540)nx="alle 9:00";else nx=(g===6||g===0)?"lunedì alle 9:00":(g===5?"sabato alle 9:00":"domani alle 9:00");
+ return[false,"Chiuso, riapre "+nx]}
+const [op,lab]=status();
+$("#sgrid").innerHTML=SEDI.map(s=>`<article class="sede rv"><div class="im"><img src="img/${s.img}.webp" alt="Sede Eusebi di ${s.n}" loading="lazy"><span class="st ${op?"on":""}"><i></i>${lab}</span></div><div class="bd"><h3>${s.n} <small style="font-size:14px;opacity:.6">(${s.p})</small></h3><p>${s.a}</p><ul>${s.s.map(x=>`<li>${x}</li>`).join("")}</ul><div class="ln"><a href="tel:+39${s.t.replace(/\s/g,"")}">${s.t}</a><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent("Eusebi "+s.a+" "+s.n)}" target="_blank" rel="noopener">Mappa</a></div></div></article>`).join("");
+
+/* storia */
+$("#steps").innerHTML=STEPS.map(s=>`<li class="rv"><b>${s[0]}</b><div><h3>${s[1]}</h3><p>${s[2]}</p></div></li>`).join("");
+
+/* composer */
+const MOT=["Un preventivo","Un test drive","Il tagliando","La valutazione del mio usato","Un veicolo commerciale"];
+const BR=["Ford","Ford Pro","Dongfeng","Voyah","Mhero","Aixam"];
+let mot=0,br="Ford",se="Fano";
+function upd(){const t=[`Buongiorno, vorrei un preventivo per una ${br}. Sede di riferimento: ${se}.`,`Buongiorno, vorrei prenotare un test drive di una ${br} presso la sede di ${se}.`,`Buongiorno, vorrei prenotare il tagliando per la mia ${br} presso la sede di ${se}.`,`Buongiorno, vorrei far valutare la mia auto usata presso la sede di ${se}.`,`Buongiorno, mi serve un veicolo commerciale ${br==="Ford Pro"?"Ford Pro":br} per la mia attività. Sede di riferimento: ${se}.`][mot];
+ $("#bubble").textContent=t;$("#route").innerHTML=`Il messaggio arriva al WhatsApp Business di <b>Eusebi</b>, che lo smista alla sede di <b>${se}</b>.`;$("#send").href=`https://wa.me/393388220813?text=${encodeURIComponent(t)}`}
+DD($("#ddMot"),MOT,MOT[0],(v,i)=>{mot=i;upd()});
+DD($("#ddBr"),BR,"Ford",v=>{br=v;upd()},null,["l_ford","l_fordpro","l_dongfeng","l_voyah","l_mhero","l_aixam"]);
+DD($("#ddSe"),SEDI.map(s=>s.n),"Fano",v=>{se=v;upd()},SEDI.map(s=>s.p));
+upd();
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px"});
+$$(".rv").forEach(e=>io.observe(e));
 </script>
+
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 <script type="module">
 import * as THREE from "three";
-const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
-const canvas=document.getElementById("gl");const nm=document.querySelector("#nm span");
-let renderer;try{renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});}catch(e){}
-if(renderer){
-renderer.setPixelRatio(Math.min(devicePixelRatio,1.75));
-const scene=new THREE.Scene();const cam=new THREE.PerspectiveCamera(30,1,.1,100);
-const N=MODELS.length,W=3.1,H=1.65,R=(N*(W+.2))/(Math.PI*2),FY=-.55;
-const ring=new THREE.Group();ring.position.set(0,0,-R);scene.add(ring);
-const CZ=5.3;cam.position.set(0,1.1,CZ);cam.lookAt(0,.1,-1.2);
-const loader=new THREE.TextureLoader();
-const vs=`varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`;
-const fs=`uniform sampler2D uTex;uniform float uRefl;uniform float uFocus;varying vec2 vUv;
- void main(){vec2 uv=vUv;if(uRefl>0.)uv.y=1.-uv.y;vec4 c=texture2D(uTex,uv);
-  c.rgb=mix(mix(c.rgb,vec3(.945,.95,.933),.45),c.rgb,uFocus);
-  float a=c.a;if(uRefl>0.)a*=smoothstep(.6,1.,vUv.y)*.16;
-  gl_FragColor=vec4(c.rgb,a);}`;
-const shTex=(()=>{const c=document.createElement("canvas");c.width=c.height=128;const x=c.getContext("2d");const g=x.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,"rgba(20,22,24,.55)");g.addColorStop(1,"rgba(20,22,24,0)");x.fillStyle=g;x.fillRect(0,0,128,128);return new THREE.CanvasTexture(c);})();
-const panels=[];
-MODELS.forEach(([name,img],i)=>{
- const g=new THREE.Group();const a=i/N*Math.PI*2;g.rotation.y=-a;ring.add(g);
- const mk=(tex,refl)=>new THREE.ShaderMaterial({uniforms:{uTex:{value:tex},uRefl:{value:refl},uFocus:{value:0}},vertexShader:vs,fragmentShader:fs,transparent:true,depthWrite:false});
- const p={};panels.push(p);
- loader.load("img/"+img,tex=>{tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=8;
-  const asp=tex.image.width/tex.image.height;let w=W,h=W/asp;if(h>H){h=H;w=H*asp;}
-  const geo=new THREE.PlaneGeometry(w,h);
-  p.m=new THREE.Mesh(geo,mk(tex,0));p.m.position.set(0,FY+h/2,R);p.m.renderOrder=2;g.add(p.m);
-  p.r=new THREE.Mesh(geo,mk(tex,1));p.r.position.set(0,FY-h/2,R);p.r.renderOrder=1;g.add(p.r);
- });
- const sh=new THREE.Mesh(new THREE.PlaneGeometry(W*1.05,.7),new THREE.MeshBasicMaterial({map:shTex,transparent:true,depthWrite:false}));
- sh.rotation.x=-Math.PI/2;sh.position.set(0,FY+.002,R+.05);g.add(sh);
-});
-// turntable
-const discMat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{uR:{value:R+2.2}},
- vertexShader:`varying vec2 vP;void main(){vP=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
- fragmentShader:`uniform float uR;varying vec2 vP;void main(){float d=length(vP)/uR;float ring=smoothstep(.006,0.,abs(d-.83))*.5+smoothstep(.004,0.,abs(d-.9))*.25;
-  vec3 c=mix(vec3(.88,.89,.86),vec3(.945,.95,.933),smoothstep(.2,1.,d));float a=(1.-smoothstep(.85,1.,d))*.9;gl_FragColor=vec4(mix(c,vec3(.13,.27,.23),ring),max(a,ring));}`});
-const disc=new THREE.Mesh(new THREE.CircleGeometry(R+2.2,160),discMat);disc.rotation.x=-Math.PI/2;disc.position.set(0,FY-.003,0);ring.add(disc);
-function resize(){const w=canvas.clientWidth,h=canvas.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.fov=w<560?52:42;cam.updateProjectionMatrix();}
-addEventListener("resize",resize);resize();
-let rot=0,target=0,drag=false,lx=0,vel=0,idle=0,mx=0,my=0;
-const step=Math.PI*2/N;
-canvas.addEventListener("pointerdown",e=>{drag=true;lx=e.clientX;canvas.setPointerCapture(e.pointerId);});
-canvas.addEventListener("pointermove",e=>{const r=canvas.getBoundingClientRect();mx=(e.clientX-r.left)/r.width-.5;my=(e.clientY-r.top)/r.height-.5;if(!drag)return;const dx=e.clientX-lx;lx=e.clientX;target+=dx*.006;vel=dx*.006;idle=0;});
-const end=()=>{if(!drag)return;drag=false;target=Math.round((target+vel*6)/step)*step;};
-canvas.addEventListener("pointerup",end);canvas.addEventListener("pointercancel",end);
-document.getElementById("next").onclick=()=>{target=Math.round(target/step)*step-step;idle=0;};
-document.getElementById("prev").onclick=()=>{target=Math.round(target/step)*step+step;idle=0;};
-let cur=-1;const clock=new THREE.Clock();
-function frame(){const dt=Math.min(.05,clock.getDelta());idle+=dt;
- if(!drag&&!reduce&&idle>4){target-=step;idle=0;}
- rot+=(target-rot)*(reduce?1:.08);ring.rotation.y=rot;
- cam.position.x+=((mx*.5)-cam.position.x)*.05;cam.position.y+=((1.1-my*.3)-cam.position.y)*.05;cam.lookAt(0,.1,-1.2);
- let idx=((Math.round(-rot/step)%N)+N)%N;idx=(N-idx)%N;
- panels.forEach((p,i)=>{if(!p.m)return;const f=i===idx?1:0;const u=p.m.material.uniforms.uFocus;u.value+=(f-u.value)*.1;p.r.material.uniforms.uFocus.value=u.value;});
- if(idx!==cur){cur=idx;nm.textContent=MODELS[idx][0];}
- renderer.render(scene,cam);requestAnimationFrame(frame);}
-frame();
+const cv=document.getElementById("gl"),hero=document.getElementById("hero");
+let R;try{R=new THREE.WebGLRenderer({canvas:cv,antialias:true,powerPreference:"high-performance"})}catch(e){}
+if(R){
+const mob=()=>innerWidth<820;
+R.setPixelRatio(Math.min(devicePixelRatio,mob()?1.5:1.6));
+R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.1;
+const scene=new THREE.Scene();scene.fog=new THREE.FogExp2(0x0a1636,.0105);
+const cam=new THREE.PerspectiveCamera(58,1,.1,2000);
+let s=5;const rnd=()=>(s=s*16807%2147483647)/2147483647;
+
+/* sky */
+const SU={t:{value:0}};
+scene.add(new THREE.Mesh(new THREE.SphereGeometry(900,32,16),new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,fog:false,uniforms:SU,
+ vertexShader:`varying vec3 vW;void main(){vW=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(vW,1.);gl_Position.z=gl_Position.w;}`,
+ fragmentShader:`uniform float t;varying vec3 vW;float hs(vec3 p){return fract(sin(dot(p,vec3(12.9898,78.233,45.164)))*43758.5453);}
+ void main(){vec3 d=normalize(vW-cameraPosition);float h=d.y;
+  vec3 c=mix(vec3(.13,.2,.42),vec3(.035,.06,.16),smoothstep(0.,.35,h));c=mix(c,vec3(.015,.025,.07),smoothstep(.35,.9,h));
+  c+=vec3(.25,.18,.22)*pow(1.-abs(h),18.)*.6;
+  vec3 q=floor(d*480.);float st=step(.9975,hs(q))*smoothstep(.06,.4,h)*(.55+.45*sin(t*1.7+hs(q+3.)*50.));c+=vec3(st);
+  gl_FragColor=vec4(c,1.);
+#include <colorspace_fragment>
+ }`})));
+/* moon */
+const mc=document.createElement("canvas");mc.width=mc.height=128;{const x=mc.getContext("2d"),g=x.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,"rgba(255,255,255,1)");g.addColorStop(.18,"rgba(235,242,255,1)");g.addColorStop(.22,"rgba(180,200,255,.35)");g.addColorStop(1,"rgba(120,150,255,0)");x.fillStyle=g;x.fillRect(0,0,128,128)}
+const moon=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(mc),fog:false,depthWrite:false,transparent:true}));moon.scale.setScalar(120);scene.add(moon);
+
+/* road path */
+const P=[];for(let k=0;k<14;k++){const a=k/14*Math.PI*2,r=300+70*Math.sin(3*a+.6)+45*Math.cos(5*a);P.push(new THREE.Vector3(Math.cos(a)*r*1.25,4*Math.sin(2*a)+2.5*Math.cos(3*a+1),Math.sin(a)*r))}
+const curve=new THREE.CatmullRomCurve3(P,true,"centripetal",.5);const L=curve.getLength();
+const N=1400,RW=4.6,pts=[],tans=[],rights=[];
+for(let i=0;i<=N;i++){const u=i/N,p=curve.getPointAt(u%1),t=curve.getTangentAt(u%1);const r=new THREE.Vector3().crossVectors(t,new THREE.Vector3(0,1,0)).normalize();pts.push(p);tans.push(t);rights.push(r)}
+/* road texture */
+const rc=document.createElement("canvas");rc.width=256;rc.height=1024;{const x=rc.getContext("2d");x.fillStyle="#2a2d33";x.fillRect(0,0,256,1024);
+ for(let i=0;i<9000;i++){const v=40+rnd()*40;x.fillStyle=`rgba(${v},${v},${v+4},${.25+rnd()*.3})`;x.fillRect(rnd()*256,rnd()*1024,1.5,1.5)}
+ x.fillStyle="#e9edf2";x.fillRect(14,0,7,1024);x.fillRect(235,0,7,1024);x.fillRect(125,0,6,560)}
+const rt=new THREE.CanvasTexture(rc);rt.wrapS=rt.wrapT=THREE.RepeatWrapping;rt.anisotropy=8;rt.colorSpace=THREE.SRGBColorSpace;
+const rp=[],ru=[],ri=[];let acc=0;
+for(let i=0;i<=N;i++){const p=pts[i],r=rights[i];if(i>0)acc+=p.distanceTo(pts[i-1]);rp.push(p.x-r.x*RW,p.y+.02,p.z-r.z*RW,p.x+r.x*RW,p.y+.02,p.z+r.z*RW);ru.push(0,acc/14,1,acc/14)}
+for(let i=0;i<N;i++){const a=i*2;ri.push(a,a+2,a+1,a+1,a+2,a+3)}
+const rg=new THREE.BufferGeometry();rg.setAttribute("position",new THREE.Float32BufferAttribute(rp,3));rg.setAttribute("uv",new THREE.Float32BufferAttribute(ru,2));rg.setIndex(ri);rg.computeVertexNormals();
+const road=new THREE.Mesh(rg,new THREE.MeshStandardMaterial({map:rt,roughness:.55,metalness:.05,color:0xffffff}));scene.add(road);
+
+/* terrain hugging the road */
+const TS=1300,TN=180,tg=new THREE.PlaneGeometry(TS,TS,TN,TN);tg.rotateX(-Math.PI/2);
+const tp=tg.attributes.position,coarse=[];for(let i=0;i<N;i+=6)coarse.push(pts[i]);
+const hill=(x,z)=>9*Math.sin(x*.011)*Math.cos(z*.009)+6*Math.sin(x*.027+z*.019+1)+3.5*Math.sin(z*.043+2)+2*Math.sin(x*.07);
+const tcol=[];
+for(let i=0;i<tp.count;i++){const x=tp.getX(i),z=tp.getZ(i);let bd=1e9,by=0;for(const q of coarse){const d=(q.x-x)**2+(q.z-z)**2;if(d<bd){bd=d;by=q.y}}bd=Math.sqrt(bd);
+ const h=hill(x,z)+6,k=THREE.MathUtils.smoothstep(bd,RW+1.5,RW+26);const y=THREE.MathUtils.lerp(by-.25,by+h*(.6+.4*Math.min(1,bd/120)),k);tp.setY(i,y);
+ const g=.6+.4*rnd();tcol.push(.11*g,.16*g,.12*g)}
+tg.setAttribute("color",new THREE.Float32BufferAttribute(tcol,3));tg.computeVertexNormals();
+scene.add(new THREE.Mesh(tg,new THREE.MeshStandardMaterial({vertexColors:true,roughness:1,metalness:0})));
+
+/* lights */
+scene.add(new THREE.HemisphereLight(0x3b55a0,0x05070c,.55));
+const moonL=new THREE.DirectionalLight(0xa8bfff,.5);scene.add(moonL);
+const hl=[new THREE.SpotLight(0xfff0d8,2600,170,.36,.55,1.55),new THREE.SpotLight(0xfff0d8,2600,170,.36,.55,1.55)];
+hl.forEach(l=>{scene.add(l);scene.add(l.target)});
+
+/* delineator posts + reflectors */
+const postG=new THREE.BoxGeometry(.14,1.05,.14);postG.translate(0,.52,0);
+const posts=new THREE.InstancedMesh(postG,new THREE.MeshStandardMaterial({color:0xe8ebef,roughness:.6}),Math.ceil(N/9)*2);
+const refl=[];const m4=new THREE.Matrix4();let pi=0;
+for(let i=0;i<N;i+=9){for(const sd of[-1,1]){const p=pts[i],r=rights[i];const x=p.x+r.x*(RW+1.2)*sd,z=p.z+r.z*(RW+1.2)*sd;m4.makeTranslation(x,p.y,z);posts.setMatrixAt(pi++,m4);refl.push(x,p.y+.86,z,sd)}}
+posts.count=pi;scene.add(posts);
+const rfg=new THREE.BufferGeometry();const rpos=[],rside=[];for(let i=0;i<refl.length;i+=4){rpos.push(refl[i],refl[i+1],refl[i+2]);rside.push(refl[i+3])}
+rfg.setAttribute("position",new THREE.Float32BufferAttribute(rpos,3));rfg.setAttribute("side",new THREE.Float32BufferAttribute(rside,1));
+const RFU={cp:{value:new THREE.Vector3()},cd:{value:new THREE.Vector3()},px:{value:1}};
+scene.add(new THREE.Points(rfg,new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,uniforms:RFU,
+ vertexShader:`attribute float side;uniform vec3 cp,cd;uniform float px;varying float vA;varying float vS;void main(){vec4 m=modelViewMatrix*vec4(position,1.);vec3 d=position-cp;float dist=length(d);float f=max(dot(normalize(d),cd),0.);
+  vA=smoothstep(.86,.99,f)*smoothstep(150.,8.,dist);vS=side;gl_PointSize=px*max(2.,90./dist)*(.6+vA);gl_Position=projectionMatrix*m;}`,
+ fragmentShader:`varying float vA;varying float vS;void main(){float r=length(gl_PointCoord-.5);float a=smoothstep(.5,.0,r)*vA;vec3 c=vS>0.?vec3(1.,.62,.12):vec3(1.,.95,.85);gl_FragColor=vec4(c*a*1.6,a);}`})));
+
+/* milestone signs */
+const STEPS=[[1958,"Nasce Eusebi"],[1978,"Concessionaria Ford"],[2003,"Sede di Ancona"],[2022,"Transit Centre"],[2023,"Hub Partplus"],[2025,"Arriva Dongfeng"],[2026,"Civitanova Marche"]];
+const SU0=.06,SDU=1/STEPS.length;const signU=STEPS.map((_,k)=>(SU0+k*SDU)%1);
+function signTex(y,t){const c=document.createElement("canvas");c.width=1024;c.height=512;const x=c.getContext("2d");
+ x.fillStyle="#1647A8";x.fillRect(0,0,1024,512);x.strokeStyle="#fff";x.lineWidth=14;x.beginPath();x.roundRect(22,22,980,468,26);x.stroke();
+ x.fillStyle="#fff";x.font="900 210px Overpass, sans-serif";x.textBaseline="alphabetic";x.fillText(y,70,250);
+ x.font="700 78px Overpass, sans-serif";x.fillText(t,74,390);x.font="600 44px Overpass, sans-serif";x.globalAlpha=.75;x.fillText("Eusebi",780,110);
+ const tx=new THREE.CanvasTexture(c);tx.colorSpace=THREE.SRGBColorSpace;tx.anisotropy=8;return tx}
+const signs=[];
+function buildSigns(){signs.forEach(m=>scene.remove(m));signs.length=0;
+ STEPS.forEach(([y,t],k)=>{const u=signU[k],i=Math.round(u*N)%N,p=pts[i],r=rights[i],tn=tans[i];const g=new THREE.Group();
+  const tx=signTex(y,t);const panel=new THREE.Mesh(new THREE.PlaneGeometry(5.2,2.6),new THREE.MeshStandardMaterial({map:tx,emissive:0xffffff,emissiveMap:tx,emissiveIntensity:.16,roughness:.35}));panel.position.y=4.3;g.add(panel);
+  const back=new THREE.Mesh(new THREE.BoxGeometry(5.3,2.7,.08),new THREE.MeshStandardMaterial({color:0x8b94a3,roughness:.5,metalness:.6}));back.position.set(0,4.3,-.06);g.add(back);
+  for(const sx of[-1.8,1.8]){const pole=new THREE.Mesh(new THREE.CylinderGeometry(.07,.07,5.6,10),new THREE.MeshStandardMaterial({color:0x9aa3b1,metalness:.7,roughness:.4}));pole.position.set(sx,2.8,-.12);g.add(pole)}
+  g.position.set(p.x+r.x*(RW+3.6),p.y,p.z+r.z*(RW+3.6));g.lookAt(g.position.x-tn.x,g.position.y,g.position.z-tn.z);g.rotateY(-.12);scene.add(g);signs.push(g)})}
+buildSigns();document.fonts&&document.fonts.ready.then(buildSigns);
+
+/* distant town lights (Marche hill towns) */
+const tl=[],tc=[];for(let i=0;i<70;i++){const a=rnd()*6.283,r=520+rnd()*260,cx=Math.cos(a)*r,cz=Math.sin(a)*r,cy=8+rnd()*26,n=20+rnd()*60;for(let j=0;j<n;j++){tl.push(cx+(rnd()-.5)*40,cy+rnd()*10,cz+(rnd()-.5)*40);const w=.8+rnd()*.2;tc.push(1,.8*w,.55*w)}}
+const dc=document.createElement("canvas");dc.width=dc.height=32;{const x=dc.getContext("2d"),g=x.createRadialGradient(16,16,0,16,16,16);g.addColorStop(0,"#fff");g.addColorStop(.3,"rgba(255,230,190,.7)");g.addColorStop(1,"rgba(255,200,140,0)");x.fillStyle=g;x.fillRect(0,0,32,32)}
+const DT=new THREE.CanvasTexture(dc);
+const tgm=new THREE.BufferGeometry();tgm.setAttribute("position",new THREE.Float32BufferAttribute(tl,3));tgm.setAttribute("color",new THREE.Float32BufferAttribute(tc,3));
+scene.add(new THREE.Points(tgm,new THREE.PointsMaterial({size:5,map:DT,vertexColors:true,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,fog:false})));
+
+/* traffic: oncoming headlights and tail lights ahead */
+function lamp(col,sz){const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:DT,color:col,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));sp.scale.setScalar(sz);scene.add(sp);return sp}
+const cars=[];for(let k=0;k<4;k++)cars.push({u:rnd(),sp:-1,a:lamp(0xfff4e0,2.2),b:lamp(0xfff4e0,2.2)});
+for(let k=0;k<2;k++)cars.push({u:.03+k*.02,sp:1,a:lamp(0xff2a1a,1.3),b:lamp(0xff2a1a,1.3)});
+
+/* camera */
+let W=0,H=0;
+function size(){W=cv.clientWidth;H=cv.clientHeight;R.setSize(W,H,false);cam.aspect=W/H;cam.fov=mob()?66:56;
+ if(mob())cam.clearViewOffset();else cam.setViewOffset(W,H,-W*.08,0,W,H);cam.updateProjectionMatrix();RFU.px.value=R.getPixelRatio()}
+addEventListener("resize",size);new ResizeObserver(size).observe(cv);size();
+let mx=0,my=0;addEventListener("pointermove",e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
+let vis=true;new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(hero);
+const t0=performance.now();let last=t0,U=0;const SPEED=21;
+const tmp=new THREE.Vector3(),tmp2=new THREE.Vector3(),look=new THREE.Vector3();
+const at=(u,off,up)=>{u=((u%1)+1)%1;const f=u*N,i=Math.floor(f),k=f-i,j=(i+1)%N;const p=tmp.copy(pts[i]).lerp(pts[j],k),r=rights[i];return new THREE.Vector3(p.x+r.x*off,p.y+up,p.z+r.z*off)};
+function frame(){const now=performance.now(),dt=Math.min(.05,(now-last)/1000);last=now;const t=(now-t0)/1000;SU.t.value=t;
+ U=(U+dt*SPEED/L)%1;
+ const sway=Math.sin(t*.7)*.25;
+ const p=at(U,2.3+sway,1.35),q=at(U+.018,2.0,1.05+my*.4);
+ cam.position.copy(p);look.copy(q);look.x+=mx*4;cam.lookAt(look);
+ const tn=tans[Math.floor(U*N)%N];
+ hl.forEach((l,k)=>{const o=k?1.6:3.0;const hp=at(U,o,.75);l.position.copy(hp);l.target.position.copy(at(U+.03,o-.2,0))});
+ RFU.cp.value.copy(cam.position);RFU.cd.value.copy(tn);
+ moon.position.set(cam.position.x+(-.6)*700,cam.position.y+260,cam.position.z-.5*700);moonL.position.copy(moon.position);
+ cars.forEach(c=>{c.u=(c.u+dt*(c.sp<0?28:SPEED*.86+ (c.u<U?0:0))/L*(c.sp<0?-1:1)+1)%1;
+  if(c.sp>0){let du=((c.u-U)%1+1)%1;if(du>.06||du<.012){c.u=(U+.025+Math.random()*.03)%1}}
+  const off=c.sp<0?-2.3:2.3;const a=at(c.u,off-.7,.7),b=at(c.u,off+.7,.7);c.a.position.copy(a);c.b.position.copy(b)});
+ /* hud */
+ let ni=0,best=9;for(let k=0;k<signU.length;k++){const du=((signU[k]-U)%1+1)%1;if(du<best){best=du;ni=k}}
+ const span=SDU;window.__hud&&window.__hud(ni,best*L,1-Math.min(1,best/span));
+ R.render(scene,cam)}
+function loop(){if(vis)frame();requestAnimationFrame(loop)}
+loop();window.__g={frame};
 }
 </script>
 </body>
