@@ -426,12 +426,14 @@ for(let i=0;i<=N;i++){const u=i/N,p=curve.getPointAt(u%1),t=curve.getTangentAt(u
 const rc=document.createElement("canvas");rc.width=256;rc.height=1024;{const x=rc.getContext("2d");x.fillStyle="#2a2d33";x.fillRect(0,0,256,1024);
  for(let i=0;i<9000;i++){const v=40+rnd()*40;x.fillStyle=`rgba(${v},${v},${v+4},${.25+rnd()*.3})`;x.fillRect(rnd()*256,rnd()*1024,1.5,1.5)}
  x.fillStyle="#e9edf2";x.fillRect(14,0,7,1024);x.fillRect(235,0,7,1024);x.fillRect(125,0,6,560)}
+const ec=document.createElement("canvas");ec.width=256;ec.height=1024;{const x=ec.getContext("2d");x.fillStyle="#000";x.fillRect(0,0,256,1024);x.fillStyle="#fff";x.fillRect(14,0,7,1024);x.fillRect(235,0,7,1024);x.fillRect(125,0,6,560)}
+const et=new THREE.CanvasTexture(ec);et.wrapS=et.wrapT=THREE.RepeatWrapping;et.anisotropy=8;
 const rt=new THREE.CanvasTexture(rc);rt.wrapS=rt.wrapT=THREE.RepeatWrapping;rt.anisotropy=8;rt.colorSpace=THREE.SRGBColorSpace;
 const rp=[],ru=[],ri=[];let acc=0;
 for(let i=0;i<=N;i++){const p=pts[i],r=rights[i];if(i>0)acc+=p.distanceTo(pts[i-1]);rp.push(p.x-r.x*RW,p.y+.02,p.z-r.z*RW,p.x+r.x*RW,p.y+.02,p.z+r.z*RW);ru.push(0,acc/14,1,acc/14)}
 for(let i=0;i<N;i++){const a=i*2;ri.push(a,a+1,a+2,a+1,a+3,a+2)}
 const rg=new THREE.BufferGeometry();rg.setAttribute("position",new THREE.Float32BufferAttribute(rp,3));rg.setAttribute("uv",new THREE.Float32BufferAttribute(ru,2));rg.setIndex(ri);rg.computeVertexNormals();
-const road=new THREE.Mesh(rg,new THREE.MeshStandardMaterial({map:rt,roughness:.55,metalness:.05,color:0xffffff}));scene.add(road);
+const road=new THREE.Mesh(rg,new THREE.MeshStandardMaterial({map:rt,roughness:.55,metalness:.05,color:0xffffff,emissive:0xcfd8ff,emissiveMap:et,emissiveIntensity:.22}));scene.add(road);
 
 /* terrain hugging the road */
 const TS=1300,TN=260,tg=new THREE.PlaneGeometry(TS,TS,TN,TN);tg.rotateX(-Math.PI/2);
@@ -503,7 +505,7 @@ let vis=true;new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(hero);
 const t0=performance.now();let last=t0,U=0;const SPEED=21;
 const tmp=new THREE.Vector3(),tmp2=new THREE.Vector3(),look=new THREE.Vector3();
 const at=(u,off,up)=>{u=((u%1)+1)%1;const f=u*N,i=Math.floor(f),k=f-i,j=(i+1)%N;const p=tmp.copy(pts[i]).lerp(pts[j],k),r=rights[i];return new THREE.Vector3(p.x+r.x*off,p.y+up,p.z+r.z*off)};
-function frame(){const now=performance.now(),dt=Math.min(.05,(now-last)/1000);last=now;const t=(now-t0)/1000;SU.t.value=t;
+function frame(fd){const now=performance.now(),dt=fd??Math.min(.05,(now-last)/1000);last=now;const t=(now-t0)/1000;SU.t.value=t;
  U=(U+dt*SPEED/L)%1;
  const sway=Math.sin(t*.7)*.25;
  const p=at(U,2.3+sway,1.35),q=at(U+.018,2.0,1.05+my*.4);
