@@ -445,14 +445,14 @@ tg.setAttribute("color",new THREE.Float32BufferAttribute(tcol,3));tg.computeVert
 scene.add(new THREE.Mesh(tg,new THREE.MeshStandardMaterial({vertexColors:true,roughness:1,metalness:0})));
 
 /* lights */
-scene.add(new THREE.HemisphereLight(0x3b55a0,0x05070c,.55));
+scene.add(new THREE.HemisphereLight(0x4a64b4,0x070a12,.85));
 const moonL=new THREE.DirectionalLight(0xa8bfff,.5);scene.add(moonL);
 const hl=[new THREE.SpotLight(0xfff0d8,200,130,.34,.6,1.2),new THREE.SpotLight(0xfff0d8,200,130,.34,.6,1.2)];
 hl.forEach(l=>{scene.add(l);scene.add(l.target)});
 
 /* delineator posts + reflectors */
-const postG=new THREE.BoxGeometry(.14,1.05,.14);postG.translate(0,.52,0);
-const posts=new THREE.InstancedMesh(postG,new THREE.MeshStandardMaterial({color:0xe8ebef,roughness:.6}),Math.ceil(N/9)*2);
+const postG=new THREE.BoxGeometry(.1,.95,.1);postG.translate(0,.47,0);
+const posts=new THREE.InstancedMesh(postG,new THREE.MeshStandardMaterial({color:0x7d8594,roughness:.7}),Math.ceil(N/9)*2);
 const refl=[];const m4=new THREE.Matrix4();let pi=0;
 for(let i=0;i<N;i+=9){for(const sd of[-1,1]){const p=pts[i],r=rights[i];const x=p.x+r.x*(RW+1.2)*sd,z=p.z+r.z*(RW+1.2)*sd;m4.makeTranslation(x,p.y,z);posts.setMatrixAt(pi++,m4);refl.push(x,p.y+.86,z,sd)}}
 posts.count=pi;scene.add(posts);
@@ -509,7 +509,7 @@ function frame(){const now=performance.now(),dt=Math.min(.05,(now-last)/1000);la
  const p=at(U,2.3+sway,1.35),q=at(U+.018,2.0,1.05+my*.4);
  cam.position.copy(p);look.copy(q);look.x+=mx*4;cam.lookAt(look);
  const tn=tans[Math.floor(U*N)%N];
- hl.forEach((l,k)=>{const o=k?1.6:3.0;const hp=at(U,o,.75);l.position.copy(hp);l.target.position.copy(at(U+.03,o-.2,0))});
+ hl.forEach((l,k)=>{const o=k?1.6:3.0;const hp=at(U,o,.75);l.position.copy(hp);l.target.position.copy(at(U+.014,o-.6,0))});
  RFU.cp.value.copy(cam.position);RFU.cd.value.copy(tn);
  moon.position.set(cam.position.x+(-.6)*700,cam.position.y+260,cam.position.z-.5*700);moonL.position.copy(moon.position);
  cars.forEach(c=>{c.u=(c.u+dt*(c.sp<0?28:SPEED*.86+ (c.u<U?0:0))/L*(c.sp<0?-1:1)+1)%1;
