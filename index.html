@@ -159,7 +159,7 @@ footer b{color:#fff;font-weight:600}
   <div class="in">
     <h2>Disponibili oggi, <span class="serif">nelle quattro sedi.</span></h2>
     <div class="rows">
-      <div class="brow"><div class="flaps" data-n="56"></div><div class="lbl">Ford nuove in pronta consegna<span>Puma, Kuga, Explorer, Capri e tutta la gamma</span></div><a href="#whatsapp">Chiedi un preventivo</a></div>
+      <div class="brow"><div class="flaps" data-n="56"></div><div class="lbl">Ford nuove in pronta consegna<span>Puma, Kuga, Explorer, Capri e il resto della gamma</span></div><a href="#whatsapp">Chiedi un preventivo</a></div>
       <div class="brow"><div class="flaps" data-n="41"></div><div class="lbl">Ford Approved<span>usato certificato dal programma Ford</span></div><a href="#whatsapp">Vedi le Approved</a></div>
       <div class="brow"><div class="flaps" data-n="110"></div><div class="lbl">Auto usate<span>tutte le marche, con valutazione del tuo usato</span></div><a href="#whatsapp">Valuta la tua auto</a></div>
     </div>
@@ -217,7 +217,7 @@ footer b{color:#fff;font-weight:600}
 <footer><div class="in"><div><b>Eusebi S.p.A.</b><br>Viale Mattei 9, 61032 Fano (PU)<br>info@eusebispa.it</div><div><b>Questa è una demo</b><br>Restyling dimostrativo non ufficiale, realizzato da CarlHost. Non indicizzato.</div></div></footer>
 
 <script>
-const MODELS=[["Puma","i06.jpg"],["Kuga","i07.jpg"],["Puma Gen-E","i08.jpg"],["Explorer","i09.jpg"],["Capri","i10.jpg"],["Mustang Mach-E","i11.jpg"],["Focus","i12.jpg"],["Tourneo Courier","i13.jpg"],["Tourneo Connect","i14.jpg"],["Mustang","i15.jpg"],["Bronco","i16.jpg"]];
+const MODELS=[["Puma","i06.png"],["Kuga","i07.png"],["Puma Gen-E","i08.png"],["Explorer","i09.png"],["Capri","i10.png"],["Mustang Mach-E","i11.png"],["Focus","i12.png"],["Tourneo Connect","i14.png"],["Mustang","i15.png"],["Bronco","i16.png"]];
 /* flaps */
 document.querySelectorAll(".flaps").forEach(f=>{const n=f.dataset.n.padStart(3,"0");f.innerHTML=[...n].map(()=>'<div class="flap">0</div>').join("");f._t=n;});
 const fio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;fio.unobserve(e.target);const cells=[...e.target.children],t=e.target._t;
@@ -241,30 +241,37 @@ let renderer;try{renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:t
 if(renderer){
 renderer.setPixelRatio(Math.min(devicePixelRatio,1.75));
 const scene=new THREE.Scene();const cam=new THREE.PerspectiveCamera(30,1,.1,100);
-const N=MODELS.length,W=3.2,H=1.8,R=(N*(W+.35))/(Math.PI*2);
-const ring=new THREE.Group();ring.position.set(0,.35,-R);scene.add(ring);
-const CZ=7.4;cam.position.set(0,.9,CZ);cam.lookAt(0,.2,-1.2);
+const N=MODELS.length,W=3.1,H=1.65,R=(N*(W+.2))/(Math.PI*2),FY=-.55;
+const ring=new THREE.Group();ring.position.set(0,0,-R);scene.add(ring);
+const CZ=7.6;cam.position.set(0,1.1,CZ);cam.lookAt(0,.1,-1.2);
 const loader=new THREE.TextureLoader();
-const vs=`uniform float uR;uniform float uBend;varying vec2 vUv;void main(){vUv=uv;vec3 p=position;float a=p.x/uR;p.x=sin(a)*uR;p.z=(cos(a)-1.)*uR*uBend+ (cos(a)-1.)*uR*(1.-uBend)*0.;gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}`;
+const vs=`varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`;
 const fs=`uniform sampler2D uTex;uniform float uRefl;uniform float uFocus;varying vec2 vUv;
- float rbox(vec2 p,vec2 b,float r){vec2 q=abs(p)-b+r;return length(max(q,0.))+min(max(q.x,q.y),0.)-r;}
  void main(){vec2 uv=vUv;if(uRefl>0.)uv.y=1.-uv.y;vec4 c=texture2D(uTex,uv);
-  float d=rbox(vUv-.5,vec2(.5),.045);float a=1.-smoothstep(0.,.004,d);
-  c.rgb=mix(c.rgb*.72,c.rgb,uFocus);
-  if(uRefl>0.){a*=smoothstep(.55,1.,vUv.y)*.22;}
+  c.rgb=mix(mix(c.rgb,vec3(.945,.95,.933),.45),c.rgb,uFocus);
+  float a=c.a;if(uRefl>0.)a*=smoothstep(.6,1.,vUv.y)*.16;
   gl_FragColor=vec4(c.rgb,a);}`;
+const shTex=(()=>{const c=document.createElement("canvas");c.width=c.height=128;const x=c.getContext("2d");const g=x.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,"rgba(20,22,24,.55)");g.addColorStop(1,"rgba(20,22,24,0)");x.fillStyle=g;x.fillRect(0,0,128,128);return new THREE.CanvasTexture(c);})();
 const panels=[];
 MODELS.forEach(([name,img],i)=>{
- const tex=loader.load("img/"+img);tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=8;
- const geo=new THREE.PlaneGeometry(W,H,24,1);
- const mk=refl=>new THREE.ShaderMaterial({uniforms:{uTex:{value:tex},uR:{value:R},uBend:{value:1},uRefl:{value:refl},uFocus:{value:0}},vertexShader:vs,fragmentShader:fs,transparent:true,depthWrite:!refl});
- const g=new THREE.Group();const a=i/N*Math.PI*2;g.rotation.y=-a;
- const m=new THREE.Mesh(geo,mk(0));m.position.z=R;g.add(m);
- const r=new THREE.Mesh(geo,mk(1));r.position.set(0,-H-.04,R);g.add(r);
- ring.add(g);panels.push({m,r});
+ const g=new THREE.Group();const a=i/N*Math.PI*2;g.rotation.y=-a;ring.add(g);
+ const mk=(tex,refl)=>new THREE.ShaderMaterial({uniforms:{uTex:{value:tex},uRefl:{value:refl},uFocus:{value:0}},vertexShader:vs,fragmentShader:fs,transparent:true,depthWrite:false});
+ const p={};panels.push(p);
+ loader.load("img/"+img,tex=>{tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=8;
+  const asp=tex.image.width/tex.image.height;let w=W,h=W/asp;if(h>H){h=H;w=H*asp;}
+  const geo=new THREE.PlaneGeometry(w,h);
+  p.m=new THREE.Mesh(geo,mk(tex,0));p.m.position.set(0,FY+h/2,R);p.m.renderOrder=2;g.add(p.m);
+  p.r=new THREE.Mesh(geo,mk(tex,1));p.r.position.set(0,FY-h/2,R);p.r.renderOrder=1;g.add(p.r);
+ });
+ const sh=new THREE.Mesh(new THREE.PlaneGeometry(W*1.05,.7),new THREE.MeshBasicMaterial({map:shTex,transparent:true,depthWrite:false}));
+ sh.rotation.x=-Math.PI/2;sh.position.set(0,FY+.002,R+.05);g.add(sh);
 });
-// floor line
-const floor=new THREE.Mesh(new THREE.RingGeometry(R-.02,R+.02,180),new THREE.MeshBasicMaterial({color:0x22463A,transparent:true,opacity:.25}));floor.rotation.x=-Math.PI/2;floor.position.set(0,.35-H/2-.02,-R);scene.add(floor);
+// turntable
+const discMat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{uR:{value:R+2.2}},
+ vertexShader:`varying vec2 vP;void main(){vP=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+ fragmentShader:`uniform float uR;varying vec2 vP;void main(){float d=length(vP)/uR;float ring=smoothstep(.006,0.,abs(d-.83))*.5+smoothstep(.004,0.,abs(d-.9))*.25;
+  vec3 c=mix(vec3(.88,.89,.86),vec3(.945,.95,.933),smoothstep(.2,1.,d));float a=(1.-smoothstep(.85,1.,d))*.9;gl_FragColor=vec4(mix(c,vec3(.13,.27,.23),ring),max(a,ring));}`});
+const disc=new THREE.Mesh(new THREE.CircleGeometry(R+2.2,160),discMat);disc.rotation.x=-Math.PI/2;disc.position.set(0,FY-.003,0);ring.add(disc);
 function resize(){const w=canvas.clientWidth,h=canvas.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.fov=w<560?50:40;cam.updateProjectionMatrix();}
 addEventListener("resize",resize);resize();
 let rot=0,target=0,drag=false,lx=0,vel=0,idle=0,mx=0,my=0;
@@ -279,9 +286,9 @@ let cur=-1;const clock=new THREE.Clock();
 function frame(){const dt=Math.min(.05,clock.getDelta());idle+=dt;
  if(!drag&&!reduce&&idle>4){target-=step;idle=0;}
  rot+=(target-rot)*(reduce?1:.08);ring.rotation.y=rot;
- cam.position.x+=((mx*.5)-cam.position.x)*.05;cam.position.y+=((.9-my*.3)-cam.position.y)*.05;cam.lookAt(0,.2,-1.2);
+ cam.position.x+=((mx*.5)-cam.position.x)*.05;cam.position.y+=((1.1-my*.3)-cam.position.y)*.05;cam.lookAt(0,.1,-1.2);
  let idx=((Math.round(-rot/step)%N)+N)%N;idx=(N-idx)%N;
- panels.forEach((p,i)=>{const f=i===idx?1:0;p.m.material.uniforms.uFocus.value+=(f-p.m.material.uniforms.uFocus.value)*.1;p.r.material.uniforms.uFocus.value=p.m.material.uniforms.uFocus.value;});
+ panels.forEach((p,i)=>{if(!p.m)return;const f=i===idx?1:0;const u=p.m.material.uniforms.uFocus;u.value+=(f-u.value)*.1;p.r.material.uniforms.uFocus.value=u.value;});
  if(idx!==cur){cur=idx;nm.textContent=MODELS[idx][0];}
  renderer.render(scene,cam);requestAnimationFrame(frame);}
 frame();
