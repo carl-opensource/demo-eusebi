@@ -429,7 +429,7 @@ const rc=document.createElement("canvas");rc.width=256;rc.height=1024;{const x=r
 const rt=new THREE.CanvasTexture(rc);rt.wrapS=rt.wrapT=THREE.RepeatWrapping;rt.anisotropy=8;rt.colorSpace=THREE.SRGBColorSpace;
 const rp=[],ru=[],ri=[];let acc=0;
 for(let i=0;i<=N;i++){const p=pts[i],r=rights[i];if(i>0)acc+=p.distanceTo(pts[i-1]);rp.push(p.x-r.x*RW,p.y+.02,p.z-r.z*RW,p.x+r.x*RW,p.y+.02,p.z+r.z*RW);ru.push(0,acc/14,1,acc/14)}
-for(let i=0;i<N;i++){const a=i*2;ri.push(a,a+2,a+1,a+1,a+2,a+3)}
+for(let i=0;i<N;i++){const a=i*2;ri.push(a,a+1,a+2,a+1,a+3,a+2)}
 const rg=new THREE.BufferGeometry();rg.setAttribute("position",new THREE.Float32BufferAttribute(rp,3));rg.setAttribute("uv",new THREE.Float32BufferAttribute(ru,2));rg.setIndex(ri);rg.computeVertexNormals();
 const road=new THREE.Mesh(rg,new THREE.MeshStandardMaterial({map:rt,roughness:.55,metalness:.05,color:0xffffff}));scene.add(road);
 
