@@ -243,7 +243,7 @@ renderer.setPixelRatio(Math.min(devicePixelRatio,1.75));
 const scene=new THREE.Scene();const cam=new THREE.PerspectiveCamera(30,1,.1,100);
 const N=MODELS.length,W=3.1,H=1.65,R=(N*(W+.2))/(Math.PI*2),FY=-.55;
 const ring=new THREE.Group();ring.position.set(0,0,-R);scene.add(ring);
-const CZ=7.6;cam.position.set(0,1.1,CZ);cam.lookAt(0,.1,-1.2);
+const CZ=5.3;cam.position.set(0,1.1,CZ);cam.lookAt(0,.1,-1.2);
 const loader=new THREE.TextureLoader();
 const vs=`varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`;
 const fs=`uniform sampler2D uTex;uniform float uRefl;uniform float uFocus;varying vec2 vUv;
@@ -272,7 +272,7 @@ const discMat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,unifor
  fragmentShader:`uniform float uR;varying vec2 vP;void main(){float d=length(vP)/uR;float ring=smoothstep(.006,0.,abs(d-.83))*.5+smoothstep(.004,0.,abs(d-.9))*.25;
   vec3 c=mix(vec3(.88,.89,.86),vec3(.945,.95,.933),smoothstep(.2,1.,d));float a=(1.-smoothstep(.85,1.,d))*.9;gl_FragColor=vec4(mix(c,vec3(.13,.27,.23),ring),max(a,ring));}`});
 const disc=new THREE.Mesh(new THREE.CircleGeometry(R+2.2,160),discMat);disc.rotation.x=-Math.PI/2;disc.position.set(0,FY-.003,0);ring.add(disc);
-function resize(){const w=canvas.clientWidth,h=canvas.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.fov=w<560?50:40;cam.updateProjectionMatrix();}
+function resize(){const w=canvas.clientWidth,h=canvas.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.fov=w<560?52:42;cam.updateProjectionMatrix();}
 addEventListener("resize",resize);resize();
 let rot=0,target=0,drag=false,lx=0,vel=0,idle=0,mx=0,my=0;
 const step=Math.PI*2/N;
